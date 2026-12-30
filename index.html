@@ -137,11 +137,9 @@ function createPiece(pos) {
   if (shape === "roof") m.rotation.y += Math.PI / 4;
   add(m, m, pos);
 }
-const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let down = {x:0,y:0};
-renderer.domElement.addEventListener("pointerdown", e => down = {x:e.clientX, y:e.clientY});
-renderer.domElement.addEventListener("pointerup", e => {
-  if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
-  ptr.x = (e.clientX / innerWidth) * 2 - 1; ptr.y = -(e.clientY / innerHeight) * 2 + 1;
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let sx = 0, sy = 0;
+function onTap(x, y) {
+  ptr.x = (x / innerWidth) * 2 - 1; ptr.y = -(y / innerHeight) * 2 + 1;
   ray.setFromCamera(ptr, camera);
   const hits = ray.intersectObjects(objects); if (!hits.length) return;
   const hit = hits[0];
@@ -149,11 +147,12 @@ renderer.domElement.addEventListener("pointerup", e => {
   const pos = hit.point.clone().add(hit.face.normal.clone().multiplyScalar(0.5));
   pos.x = Math.floor(pos.x) + .5; pos.y = Math.max(.5, Math.floor(pos.y) + .5); pos.z = Math.floor(pos.z) + .5;
   createPiece(pos);
-});
+}
+renderer.domElement.addEventListener("touchstart", e => { if(e.touches.length===1){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; } }, {passive:true});
+renderer.domElement.addEventListener("touchend", e => { const t=e.changedTouches[0]; if(Math.hypot(t.clientX-sx,t.clientY-sy)<15) onTap(t.clientX,t.clientY); }, {passive:true});
+renderer.domElement.addEventListener("click", e => onTap(e.clientX, e.clientY));
 window.addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 renderShapes();
 (function anim() { requestAnimationFrame(anim); controls.update(); renderer.render(scene, camera); })();
 </script>
-</body>
-</html>
