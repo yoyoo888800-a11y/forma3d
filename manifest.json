@@ -1,0 +1,19 @@
+{
+  "name": "Forma3D: Comprehensive Design Studio",
+  "short_name": "Forma3D",
+  "description": "Enterprise 3D Design Suite for Architecture, Fashion & Games by Eng. Mariam Osama",
+  "start_url": "/forma3d/",
+  "scope": "/forma3d/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d16",
+  "theme_color": "#d97706",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23090d16'/%3E%3Ctext x='50%25' y='54%25' font-size='210' font-family='Arial' font-weight='bold' fill='%23f59e0b' text-anchor='middle' dominant-baseline='middle'%3EF3D%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
