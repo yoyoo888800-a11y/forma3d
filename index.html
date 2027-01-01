@@ -3,40 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Forma3D — Enterprise Design Suite</title>
+<title>Forma3D Arch — الاستوديو الهندسي المعماري</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#d97706">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif;user-select:none}
-body{overflow:hidden;background:#090d16;color:#fff}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
+body{overflow:hidden;background:#090d16;color:#fff;touch-action:none}
 #canvas-box{width:100vw;height:100vh;display:block}
-.hud-top{position:fixed;top:10px;left:10px;right:10px;background:rgba(15,23,42,.92);padding:8px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.15);z-index:10;display:flex;flex-direction:column;gap:6px}
-.top-row{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.hud-top{position:fixed;top:8px;left:8px;right:8px;background:rgba(15,23,42,.94);padding:8px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.15);z-index:10;display:flex;flex-direction:column;gap:6px}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
 .title{font-size:14px;font-weight:800;color:#f59e0b}
 .sub{font-size:10px;color:#94a3b8}
-.mode-tabs{display:flex;gap:5px}
-.tab{flex:1;background:#1e293b;color:#cbd5e1;border:1px solid rgba(255,255,255,.15);padding:6px 4px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;text-align:center}
-.tab.active{background:linear-gradient(135deg,#d97706,#db2777);color:#fff;border-color:#fbbf24}
-.btn{background:#1e293b;color:#fff;border:1px solid rgba(255,255,255,.2);padding:5px 7px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
+.setup-bar{display:flex;gap:5px;align-items:center}
+select,input{background:#1e293b;color:#fff;border:1px solid rgba(255,255,255,.25);padding:5px 7px;border-radius:8px;font-size:11px;font-weight:700;outline:none}
+select{flex:1.3}
+input{width:78px;text-align:center}
+.btn{background:#1e293b;color:#fff;border:1px solid rgba(255,255,255,.2);padding:5px 8px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
 .btn.danger{background:#991b1b;border-color:#f87171}
 .btn.gold{background:#b45309;border-color:#fbbf24}
-.hud-bottom{position:fixed;bottom:10px;left:10px;right:10px;background:rgba(15,23,42,.93);padding:9px;border-radius:16px;border:1px solid rgba(255,255,255,.15);z-index:10;display:flex;flex-direction:column;gap:7px}
+.btn.magic{background:#059669;border-color:#34d399}
+.hud-bottom{position:fixed;bottom:8px;left:8px;right:8px;background:rgba(15,23,42,.95);padding:8px;border-radius:16px;border:1px solid rgba(255,255,255,.15);z-index:10;display:flex;flex-direction:column;gap:6px}
+.cat-tabs{display:flex;gap:4px}
+.cat-tab{flex:1;background:#1e293b;color:#cbd5e1;border:1px solid rgba(255,255,255,.15);padding:5px;border-radius:8px;font-size:11px;font-weight:700;text-align:center;cursor:pointer}
+.cat-tab.active{background:#d97706;color:#fff;border-color:#fbbf24}
 .row{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px}
-.shape-btn{min-width:54px;background:#1e293b;color:#fff;border:1px solid rgba(255,255,255,.15);padding:6px 4px;border-radius:10px;font-size:10px;text-align:center;cursor:pointer;flex-shrink:0}
+.shape-btn{min-width:56px;background:#1e293b;color:#fff;border:1px solid rgba(255,255,255,.15);padding:6px 4px;border-radius:10px;font-size:10px;text-align:center;cursor:pointer;flex-shrink:0}
 .shape-btn.active{background:#0284c7;border-color:#38bdf8}
 .shape-btn span{display:block;font-size:16px;margin-bottom:2px}
-.color-dot{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;flex-shrink:0}
-.color-dot.active{border-color:#fff;transform:scale(1.15)}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:20;align-items:center;justify-content:center;padding:16px}
+.color-dot{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.3);cursor:pointer;flex-shrink:0}
+.color-dot.active{border-color:#fff;transform:scale(1.18);box-shadow:0 0 8px #fff}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:20;align-items:center;justify-content:center;padding:16px}
 .modal-box{background:#1e293b;border:1px solid #f59e0b;border-radius:16px;padding:18px;width:100%;max-width:360px;line-height:1.8}
 .modal-box h3{color:#f59e0b;margin-bottom:8px;font-size:15px}
 .stat-line{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.1);padding:4px 0;font-size:12px}
 </style>
 </head>
 <body>
+
 <div class="hud-top">
   <div class="top-row">
-    <div><div class="title">💎 Forma3D Studio</div><div class="sub">Eng. Mariam Osama • Enterprise 3D Suite</div></div>
+    <div><div class="title">🏛️ Forma3D Arch</div><div class="sub">Eng. Mariam Osama</div></div>
     <div style="display:flex;gap:4px">
       <button class="btn" id="modeBtn" onclick="toggleDelete()">🔨 بناء</button>
       <button class="btn" id="rotBtn" onclick="rotateDir()">🔄 0°</button>
@@ -46,113 +52,115 @@ body{overflow:hidden;background:#090d16;color:#fff}
       <button class="btn danger" onclick="clearAll()">🗑️</button>
     </div>
   </div>
-  <div class="mode-tabs">
-    <button class="tab active" onclick="switchDomain('arch',this)">🏛️ هندسة معمارية</button>
-    <button class="tab" onclick="switchDomain('fashion',this)">👗 تصميم أزياء</button>
-    <button class="tab" onclick="switchDomain('game',this)">🎮 تصميم ألعاب</button>
+  <div class="setup-bar">
+    <select id="bType">
+      <option value="villa">🏡 فيلا سكنية</option>
+      <option value="house">🏠 منزل</option>
+      <option value="tower">🏢 عمارة سكنية</option>
+      <option value="mall">🏬 مول تجاري</option>
+      <option value="hospital">🏥 مستشفى</option>
+      <option value="shop">🏪 محل تجاري</option>
+    </select>
+    <input type="number" id="bArea" value="250" min="50" max="5000" title="المساحة بالمتر المربع">
+    <span style="font-size:11px;color:#cbd5e1">م²</span>
+    <button class="btn magic" onclick="generateBase()">✨ تفعيل الهيكل</button>
   </div>
 </div>
+
 <div id="canvas-box"></div>
+
 <div class="hud-bottom">
+  <div class="cat-tabs">
+    <button class="cat-tab active" onclick="switchCat('struct',this)">🧱 إنشائي ومباني</button>
+    <button class="cat-tab" onclick="switchCat('facade',this)">🪟 واجهات وأسقف</button>
+    <button class="cat-tab" onclick="switchCat('site',this)">🌳 موقع عام</button>
+  </div>
   <div class="row" id="shapes"></div>
   <div class="row" style="align-items:center;justify-content:space-between">
     <div style="display:flex;gap:7px;align-items:center">
-      <div class="color-dot active" style="background:#e2e8f0" onclick="setColor(0xe2e8f0,this)"></div>
-      <div class="color-dot" style="background:#ec4899" onclick="setColor(0xec4899,this)"></div>
-      <div class="color-dot" style="background:#0284c7" onclick="setColor(0x0284c7,this)"></div>
-      <div class="color-dot" style="background:#eab308" onclick="setColor(0xeab308,this)"></div>
-      <div class="color-dot" style="background:#b45309" onclick="setColor(0xb45309,this)"></div>
-      <div class="color-dot" style="background:#1e293b" onclick="setColor(0x1e293b,this)"></div>
+      <div class="color-dot active" style="background:#f8fafc" onclick="setColor(0xf8fafc,this)" title="أبيض معماري"></div>
+      <div class="color-dot" style="background:#94a3b8" onclick="setColor(0x94a3b8,this)" title="خرسانة"></div>
+      <div class="color-dot" style="background:#dc2626" onclick="setColor(0xdc2626,this)" title="طوب أحمر"></div>
+      <div class="color-dot" style="background:#d97706" onclick="setColor(0xd97706,this)" title="خشب"></div>
+      <div class="color-dot" style="background:#eab308" onclick="setColor(0xeab308,this)" title="حجر رملي"></div>
+      <div class="color-dot" style="background:#0284c7" onclick="setColor(0x0284c7,this)" title="زجاج أزرق"></div>
+      <div class="color-dot" style="background:#1e293b" onclick="setColor(0x1e293b,this)" title="جرانيت داكن"></div>
     </div>
-    <div style="font-size:11px;color:#cbd5e1" id="count">العناصر: 0</div>
+    <div style="font-size:11px;color:#cbd5e1" id="count">العناصر: 0 | أدوار: 0</div>
   </div>
 </div>
+
 <div class="modal" id="reportModal" onclick="this.style.display='none'">
   <div class="modal-box" onclick="event.stopPropagation()">
-    <h3>📊 التقرير الهندسي والإنتاجي</h3>
+    <h3>📐 التقرير الهندسي والمعماري التفصيلي</h3>
     <div id="reportBody"></div>
-    <button class="btn gold" style="width:100%;margin-top:12px;padding:9px" onclick="document.getElementById('reportModal').style.display='none'">إغلاق</button>
+    <button class="btn gold" style="width:100%;margin-top:12px;padding:9px" onclick="document.getElementById('reportModal').style.display='none'">إغلاق التقرير</button>
   </div>
 </div>
+
 <script>
-  const cdn1 = "https://" + "cdn.jsdelivr.net" + "/npm/three@0.128.0/build/three.min.js";
+const cdn1 = "https://" + "cdn.jsdelivr.net" + "/npm/three@0.128.0/build/three.min.js";
 const cdn2 = "https://" + "cdn.jsdelivr.net" + "/npm/three@0.128.0/examples/js/controls/OrbitControls.js";
 document.write('<script src="' + cdn1 + '"><\/script>');
 document.write('<script src="' + cdn2 + '"><\/script>');
 </script>
 <script>
-const DOMAINS = {
-  arch: [{id:"wall",icon:"🧱",name:"حائط"},{id:"col",icon:"🏛️",name:"عمود"},{id:"slab",icon:"📐",name:"سقف"},{id:"door",icon:"🚪",name:"باب"},{id:"win",icon:"🪟",name:"نافذة"},{id:"stair",icon:"🪜",name:"سلم"},{id:"roof",icon:"🔺",name:"هرم"},{id:"dome",icon:"🔮",name:"قبة"},{id:"tree",icon:"🌳",name:"شجرة"}],
-  fashion: [{id:"mannequin",icon:"🧍",name:"مانيكان"},{id:"top",icon:"👚",name:"بلوزة"},{id:"skirt",icon:"👗",name:"فستان"},{id:"pants",icon:"👖",name:"بنطال"},{id:"hat",icon:"👒",name:"قبعة"},{id:"bag",icon:"👜",name:"حقيبة"}],
-  game: [{id:"block",icon:"🟫",name:"منصة"},{id:"hero",icon:"🤖",name:"بطل"},{id:"crystal",icon:"💎",name:"جوهرة"},{id:"spike",icon:"⚠️",name:"عائق"},{id:"portal",icon:"🌀",name:"بوابة"},{id:"tree",icon:"🌲",name:"شجرة"}]
+const CATS = {
+  struct: [
+    {id:"wall",icon:"🧱",name:"حائط خارجي"},
+    {id:"part",icon:"📏",name:"قاطع داخلي"},
+    {id:"col",icon:"🏛️",name:"عمود مسلح"},
+    {id:"slab",icon:"📐",name:"بلاطة سقف"},
+    {id:"stair",icon:"🪜",name:"سلم"}
+  ],
+  facade: [
+    {id:"door",icon:"🚪",name:"باب"},
+    {id:"win",icon:"🪟",name:"نافذة"},
+    {id:"glasswall",icon:"🏢",name:"واجهة زجاج"},
+    {id:"roof",icon:"🔺",name:"سقف هرمي"},
+    {id:"dome",icon:"🔮",name:"قبة"}
+  ],
+  site: [
+    {id:"tree",icon:"🌳",name:"شجرة"},
+    {id:"path",icon:"🛣️",name:"ممر/رصيف"},
+    {id:"lamp",icon:"💡",name:"عمود إنارة"}
+  ]
 };
+
+const NAMES = { villa:"فيلا سكنية", house:"منزل", tower:"عمارة سكنية", mall:"مول تجاري", hospital:"مستشفى", shop:"محل تجاري" };
+const RATES = { villa:6500, house:5000, tower:5500, mall:8500, hospital:11000, shop:6000 };
+
 const box = document.getElementById("canvas-box");
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x090d16);
-const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 1000);
-camera.position.set(10, 10, 10);
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-renderer.setSize(innerWidth, innerHeight);
-box.appendChild(renderer.domElement);
-const controls = new THREE.OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-const amb = new THREE.AmbientLight(0xffffff, 0); scene.add(amb);
-const dir = new THREE.DirectionalLight(0xffffff, 0.45); dir.position.set(15, 25, 15); scene.add(dir);
-scene.add(new THREE.GridHelper(24, 24, 0xf59e0b, 0x475569));
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0f172a);
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 1000); camera.position.set(11, 11, 11);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setSize(innerWidth, innerHeight); box.appendChild(renderer.domElement);
+const controls = new THREE.OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+
+const amb = new THREE.AmbientLight(0xffffff, 0.52); scene.add(amb);
+const dir = new THREE.DirectionalLight(0xffffff, 0.9); dir.position.set(15, 25, 15); scene.add(dir);
+
+let grid = new THREE.GridHelper(20, 20, 0xf59e0b, 0x334155); scene.add(grid);
+let ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.9 }));
 ground.rotation.x = -Math.PI / 2; ground.position.y = -0.01; scene.add(ground);
 
-let objects = [ground], built = [], dom = "arch", shape = "wall", col = 0xe2e8f0, rot = 0, del = false, night = true;
+let objects = [ground], built = [], cat = "struct", shape = "wall", col = 0xf8fafc, rot = 0, del = false, night = true;
+
 function renderShapes() {
-  const list = DOMAINS[dom]; shape = list[0].id;
+  const list = CATS[cat]; shape = list[0].id;
   document.getElementById("shapes").innerHTML = list.map((s, i) => `<button class="shape-btn ${i===0?'active':''}" onclick="setShape('${s.id}',this)"><span>${s.icon}</span>${s.name}</button>`).join("");
 }
-function switchDomain(d, el) { dom = d; document.querySelectorAll(".tab").forEach(t => t.classList.remove("active")); el.classList.add("active"); renderShapes(); }
+function switchCat(c, el) { cat = c; document.querySelectorAll(".cat-tab").forEach(t => t.classList.remove("active")); el.classList.add("active"); renderShapes(); }
 function setShape(s, el) { shape = s; del = false; modeBtn.textContent = "🔨 بناء"; modeBtn.classList.remove("danger"); document.querySelectorAll(".shape-btn").forEach(b => b.classList.remove("active")); el.classList.add("active"); }
 function setColor(c, el) { col = c; document.querySelectorAll(".color-dot").forEach(d => d.classList.remove("active")); el.classList.add("active"); }
 function rotateDir() { rot = (rot + 90) % 360; rotBtn.textContent = "🔄 " + rot + "°"; }
 function toggleDelete() { del = !del; modeBtn.textContent = del ? "❌ حذف" : "🔨 بناء"; modeBtn.classList.toggle("danger", del); }
-function toggleNight() { night = !night; scene.background = new THREE.Color(night ? 0x090d16 : 0xbae6fd); }
-function clearAll() { built.forEach(i => scene.remove(i.root)); built = []; objects = [ground]; count.textContent = "العناصر: 0"; }
-function showReport() {
-  const c = built.length;
-  reportBody.innerHTML = dom === "arch" ? `<div class="stat-line"><span>العناصر:</span><b>${c}</b></div><div class="stat-line"><span>المساحة:</span><b>${c*4} م²</b></div><div class="stat-line"><span>الخرسانة:</span><b>${(c*1.4).toFixed(1)} م³</b></div><div class="stat-line"><span>التكلفة:</span><b style="color:#fbbf24">${(c*14000).toLocaleString()} ج.م</b></div>`
-  : dom === "fashion" ? `<div class="stat-line"><span>القطع:</span><b>${c}</b></div><div class="stat-line"><span>القماش:</span><b>${(c*1.4).toFixed(1)} متر</b></div><div class="stat-line"><span>التكلفة:</span><b style="color:#ec4899">${(c*280).toLocaleString()} ج.م</b></div>`
-  : `<div class="stat-line"><span>المجسمات:</span><b>${c}</b></div><div class="stat-line"><span>المضلعات:</span><b>${(c*120).toLocaleString()} Tris</b></div><div class="stat-line"><span>الأداء:</span><b style="color:#38bdf8">60 FPS</b></div>`;
-  reportModal.style.display = "flex";
+function toggleNight() { night = !night; scene.background = new THREE.Color(night ? 0x0f172a : 0xbae6fd); amb.intensity = night ? 0.52 : 0.75; }
+
+function updateStats() {
+  const floors = built.length ? Math.max(...built.map(i => Math.ceil(i.pos.y))) : 0;
+  count.textContent = `العناصر: ${built.length} | أدوار: ${floors}`;
 }
-function saveShot() { renderer.render(scene, camera); const a = document.createElement("a"); a.download = "Forma3D.png"; a.href = renderer.domElement.toDataURL(); a.click(); }
-function add(root, hit, pos) { root.position.copy(pos); root.rotation.y = THREE.MathUtils.degToRad(rot); scene.add(root); hit.userData.ref = { root, hit }; built.push(hit.userData.ref); objects.push(hit); count.textContent = "العناصر: " + built.length; }
-function createPiece(pos) {
-  const mat = new THREE.MeshStandardMaterial
-   if (shape === "tree") { const t = new THREE.Mesh(new THREE.CylinderGeometry(.14,.2,.8,8), new THREE.MeshStandardMaterial({color:0x78350f})); t.position.y=-.1; const l = new THREE.Mesh(new THREE.ConeGeometry(.65,1.3,8), new THREE.MeshStandardMaterial({color:0x16a34a})); l.position.y=.75; g.add(t,l); return add(g,t,pos); }
-  if (shape === "door" || shape === "win") { const f = new THREE.Mesh(new THREE.BoxGeometry(1,1,.22), mat); const p = new THREE.Mesh(new THREE.BoxGeometry(.7,.7,.26), new THREE.MeshStandardMaterial({color:shape==="door"?0x78350f:0x38bdf8,transparent:shape==="win",opacity:.65})); g.add(f,p); return add(g,f,pos); }
-  if (shape === "stair") { const b = new THREE.Mesh(new THREE.BoxGeometry(1,.25,1), mat); b.position.y=-.375; g.add(b); for(let s=1;s<4;s++){const st=new THREE.Mesh(new THREE.BoxGeometry(1,.25,1-s*.25),mat);st.position.set(0,-.375+s*.25,-s*.125);g.add(st);} return add(g,b,pos); }
-  if (shape === "mannequin") { const b = new THREE.Mesh(new THREE.CylinderGeometry(.28,.22,1.1,12), new THREE.MeshStandardMaterial({color:0xfde68a})); const h = new THREE.Mesh(new THREE.SphereGeometry(.2,12,12), new THREE.MeshStandardMaterial({color:0xfde68a})); h.position.y=.8; g.add(b,h); return add(g,b,pos); }
-  if (shape === "top") { const t = new THREE.Mesh(new THREE.CylinderGeometry(.35,.28,.7,12), mat); const s = new THREE.Mesh(new THREE.BoxGeometry(1.1,.22,.28), mat); s.position.y=.2; g.add(t,s); return add(g,t,pos); }
-  if (shape === "pants") { const h = new THREE.Mesh(new THREE.BoxGeometry(.6,.25,.35), mat); h.position.y=.3; const l1 = new THREE.Mesh(new THREE.CylinderGeometry(.14,.12,.75,10), mat); l1.position.set(-.16,-.15,0); const l2=l1.clone(); l2.position.x=.16; g.add(h,l1,l2); return add(g,h,pos); }
-  if (shape === "hero") { const b = new THREE.Mesh(new THREE.BoxGeometry(.6,.7,.4), mat); const h = new THREE.Mesh(new THREE.BoxGeometry(.45,.45,.45), new THREE.MeshStandardMaterial({color:0x38bdf8})); h.position.y=.6; g.add(b,h); return add(g,b,pos); }
-  const geos = { wall:new THREE.BoxGeometry(1,1,1), block:new THREE.BoxGeometry(1,1,1), col:new THREE.CylinderGeometry(.32,.32,1,16), slab:new THREE.BoxGeometry(1,.25,1), roof:new THREE.ConeGeometry(.7,1,4), spike:new THREE.ConeGeometry(.7,1,4), dome:new THREE.SphereGeometry(.5,16,12), skirt:new THREE.CylinderGeometry(.28,.65,.85,16), hat:new THREE.CylinderGeometry(.6,.6,.15,16), bag:new THREE.BoxGeometry(.55,.45,.25), crystal:new THREE.OctahedronGeometry(.55), portal:new THREE.TorusGeometry(.55,.12,10,24) };
-  const m = new THREE.Mesh(geos[shape] || geos.wall, mat);
-  if (shape === "roof") m.rotation.y += Math.PI / 4;
-  add(m, m, pos);
-}
-  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let sx = 0, sy = 0;
-function onTap(x, y) {
-  ptr.x = (x / innerWidth) * 2 - 1; ptr.y = -(y / innerHeight) * 2 + 1;
-  ray.setFromCamera(ptr, camera);
-  const hits = ray.intersectObjects(objects); if (!hits.length) return;
-  const hit = hits[0];
-  if (del) { if (hit.object !== ground && hit.object.userData.ref) { const r = hit.object.userData.ref; scene.remove(r.root); built = built.filter(i=>i!==r); objects = objects.filter(o=>o!==r.hit); count.textContent = "العناصر: " + built.length; } return; }
-  const pos = hit.point.clone().add(hit.face.normal.clone().multiplyScalar(0.5));
-  pos.x = Math.floor(pos.x) + .5; pos.y = Math.max(.5, Math.floor(pos.y) + .5); pos.z = Math.floor(pos.z) + .5;
-  createPiece(pos);
-}
-renderer.domElement.addEventListener("touchstart", e => { if(e.touches.length===1){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; } }, {passive:true});
-renderer.domElement.addEventListener("touchend", e => { const t=e.changedTouches[0]; if(Math.hypot(t.clientX-sx,t.clientY-sy)<15) onTap(t.clientX,t.clientY); }, {passive:true});
-renderer.domElement.addEventListener("click", e => onTap(e.clientX, e.clientY));
-window.addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
-renderShapes();
-(function anim() { requestAnimationFrame(anim); controls.update(); renderer.render(scene, camera); })();
-</script>
+
+function clearAll() { built.forEach(i => scene.remove(i.root)); built = []; objects = [ground]; updateStats(); }
+
+function add(root, hit, pos) {
